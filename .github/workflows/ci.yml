@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  stub:
+    name: Workflow structure (stub run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: nf-core/setup-nextflow@v2
+        with: { version: '24.10.0' }
+      - name: Stub run
+        run: nextflow run . -profile test -stub-run --outdir results_stub
+      - name: Platform configs resolve
+        run: |
+          for p in pegasus bridges2 jetstream2 docker singularity local conda; do
+            nextflow config -profile $p,test . > /dev/null && echo "profile $p OK"
+          done
+
+  unit:
+    name: R unit tests (bin/scrna_utils.R)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: '4.5', use-public-rspm: true }
+      - name: Install packages
+        run: Rscript -e 'install.packages(c("testthat", "Matrix", "data.table", "ggplot2", "optparse"))'
+      - name: testthat
+        run: Rscript -e 'res <- testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+
+  test:
+    name: Test profile (Docker)
+    runs-on: ubuntu-latest
+    needs: [stub, unit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: nf-core/setup-nextflow@v2
+        with: { version: '24.10.0' }
+      - name: Run test profile
+        run: nextflow run . -profile test,docker --outdir results_test

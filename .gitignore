@@ -1,0 +1,24 @@
+# Nextflow
+work/
+.nextflow/
+.nextflow.log*
+results/
+results_*/
+pipeline_info/
+# Data — never commit real data. Only tests/data/ (small, public) is allowed.
+*.fastq.gz
+*.fq.gz
+*.bam
+*.h5ad
+*.h5
+*.rds
+*.RData
+*.sif
+!tests/data/**
+# OS / editors
+.DS_Store
+.Rhistory
+.Rproj.user/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc

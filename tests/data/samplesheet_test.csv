@@ -1,0 +1,5 @@
+sample,path,barcodes,condition,batch
+pbmcA1,https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_filtered_feature_bc_matrix.h5,pbmc1k_part1_barcodes.txt,A,b1
+pbmcA2,https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_filtered_feature_bc_matrix.h5,pbmc1k_part2_barcodes.txt,A,b2
+pbmcB1,https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_filtered_feature_bc_matrix.h5,pbmc1k_part3_barcodes.txt,B,b1
+pbmcB2,https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_filtered_feature_bc_matrix.h5,pbmc1k_part4_barcodes.txt,B,b2

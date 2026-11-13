@@ -1,0 +1,13 @@
+Bootstrap: docker
+From: ghcr.io/pks72/miamiomics-scrna:0.9.0
+
+%labels
+    Title miamiomics-scrna
+    Source https://github.com/pks72/MiamiOmics-scRNA
+    Version 0.9.0
+
+%help
+    Apptainer/Singularity wrapper of the MiamiOmics-scRNA Docker image.
+    Build: apptainer build miamiomics-scrna_0.9.0.sif containers/Singularity.def
+    Nextflow normally pulls docker://ghcr.io/pks72/miamiomics-scrna:0.9.0 itself; building
+    this file is only needed on systems without registry access from compute nodes.

@@ -1,0 +1,2 @@
+contrast_id	variable	group_a	group_b	covariates
+B_vs_A	condition	B	A	batch

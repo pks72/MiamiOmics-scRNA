@@ -1,0 +1,29 @@
+# The 13 protein-coding genes of the rat mitochondrial genome, in the symbol variants
+# found in common annotations (Ensembl/RGD "Mt-" prefix and unprefixed names).
+# Matched case-insensitively, in addition to the ^Mt-/^mt- pattern, for percent_mito.
+Mt-nd1
+Mt-nd2
+Mt-co1
+Mt-co2
+Mt-atp8
+Mt-atp6
+Mt-co3
+Mt-nd3
+Mt-nd4l
+Mt-nd4
+Mt-nd5
+Mt-nd6
+Mt-cyb
+ND1
+ND2
+COX1
+COX2
+ATP8
+ATP6
+COX3
+ND3
+ND4L
+ND4
+ND5
+ND6
+CYTB

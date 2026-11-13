@@ -1,0 +1,5 @@
+sample,path,raw_path,barcodes,format,condition,batch,sex
+ctrl_1,/path/to/ctrl_1/outs/filtered_feature_bc_matrix.h5,/path/to/ctrl_1/outs/raw_feature_bc_matrix.h5,,10x_h5,control,run1,F
+ctrl_2,/path/to/ctrl_2/outs/filtered_feature_bc_matrix,,,10x_mtx,control,run2,M
+treat_1,/path/to/treat_1/outs/filtered_feature_bc_matrix.h5,/path/to/treat_1/outs/raw_feature_bc_matrix.h5,,auto,treated,run1,F
+treat_2,/path/to/parse/treat_2/DGE_filtered,,,parse,treated,run2,M

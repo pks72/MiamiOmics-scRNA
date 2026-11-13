@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MiamiOmics-scRNA: downstream single-cell and single-nucleus RNA-seq analysis with Nextflow and Seurat"
+abstract: >-
+  A Nextflow pipeline for downstream single-cell / single-nucleus RNA-seq analysis from count matrices:
+  per-sample ambient RNA correction, MAD-based QC, doublet detection, normalisation, integration,
+  multi-resolution clustering, reference and marker-based annotation, pseudobulk differential expression
+  with IPA / GSEA exports, cell-type composition and AnnData-compatible export.
+type: software
+authors:
+  - family-names: Singh
+    given-names: Praveen Kumar
+    affiliation: "The Miami Project to Cure Paralysis, University of Miami Miller School of Medicine"
+version: 0.9.0
+license: MIT
+repository-code: "https://github.com/pks72/MiamiOmics-scRNA"
+url: "https://github.com/pks72/MiamiOmics-scRNA"
+keywords:
+  - single-cell RNA-seq
+  - single-nucleus RNA-seq
+  - Nextflow
+  - Seurat
+  - pseudobulk
+  - reproducibility
