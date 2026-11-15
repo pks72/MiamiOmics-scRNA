@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Fixed
+- Composition: propeller `PropRatio` / `Tstatistic` were `group_b` vs `group_a` (opposite to pseudobulk DE); now `group_a` vs `group_b`.
+  propeller now requires >= 2 samples in each group instead of >= 4 samples in total.
+- QC with `--qc_filter false`: the cell funnel no longer reports flagged cells as removed; a sample with < 2 passing cells stops with a clear message.
+- Merge order (and the `-resume` cache key) no longer depends on task completion order.
+- Pseudobulk metadata no longer breaks when a cell-type label contains `|`.
+- Container: GitHub-installed presto and DoubletFinder pinned to commit SHAs.
+
 ## [0.9.0] - 2026-11-13
 
 ### Added

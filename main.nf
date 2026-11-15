@@ -113,7 +113,9 @@ workflow {
     ch_versions = ch_versions.mix(DOUBLETS.out.versions.first())
 
     // ---- merge, normalise, integrate, cluster -----------------------------------------
-    MERGE_INTEGRATE(DOUBLETS.out.rds.map { s, rds -> rds }.collect(), SAMPLESHEET_CHECK.out.csv)
+    // sorted so that the merge order (and hence cell order, PCA, clustering) and the -resume cache key
+    // do not depend on which per-sample task finished first
+    MERGE_INTEGRATE(DOUBLETS.out.rds.map { s, rds -> rds }.collect(sort: { it.name }), SAMPLESHEET_CHECK.out.csv)
     ch_versions = ch_versions.mix(MERGE_INTEGRATE.out.versions)
 
     CLUSTER(MERGE_INTEGRATE.out.rds)
@@ -160,7 +162,7 @@ workflow {
              ANNOTATE.out.clusters, ANNOTATE.out.extra.flatten(), ch_de_summary, ch_de_plots.flatten(),
              COMPOSITION.out.tables.flatten(), COMPOSITION.out.plots.flatten(), EXPORT.out.summary)
         .filter { f -> !(f.name ==~ /.*\.(tsv\.gz)$/) }
-        .collect()
+        .collect(sort: { it.name })
 
     REPORT(ch_report, ch_params, ch_sw)
 }

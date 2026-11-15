@@ -62,7 +62,8 @@ marker-set label and score, final `celltype`), `cell_annotation.tsv.gz`, `single
 ## composition/
 
 `composition_long.tsv`, `composition_counts_wide.tsv`, `composition_proportions_wide.tsv`, `composition_barplot.png` and, when
-`speckle` is installed and each contrast has at least 4 samples, `composition_propeller.tsv`. propeller tests each cell type separately.
+`speckle` is installed and both groups of a contrast have at least 2 samples, `composition_propeller.tsv`. `PropRatio` and
+`Tstatistic` are `group_a` relative to `group_b` (the same direction as pseudobulk DE). propeller tests each cell type separately.
 Confirm results with a compositional model (scCODA) or a cluster-free test (Milo).
 
 ## objects/

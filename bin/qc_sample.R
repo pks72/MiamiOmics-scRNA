@@ -92,12 +92,18 @@ s1 <- !obj$qc_fail_counts
 s2 <- s1 & !obj$qc_fail_genes
 s3 <- s2 & !obj$qc_fail_mito
 s4 <- s3 & !obj$qc_fail_ribo & !obj$qc_fail_hb
+do_filter <- as_flag(opt$filter)
+## with --filter false nothing is removed: the funnel keeps every cell and records how many were flagged
+qc_step <- function(step, before, after, rule) {
+  if (do_filter) return(funnel_row(opt$sample, step, before, after, rule))
+  funnel_row(opt$sample, step, n0, n0, sprintf("%s; flag only: %d flagged, kept", rule, before - after))
+}
 funnel <- rbind(
   funnel_row(opt$sample, "1_loaded", n0, n0, "cells in input matrix"),
-  funnel_row(opt$sample, "2_qc_counts", n0, sum(s1), th$rule[1]),
-  funnel_row(opt$sample, "3_qc_genes", sum(s1), sum(s2), th$rule[2]),
-  funnel_row(opt$sample, "4_qc_mito", sum(s2), sum(s3), th$rule[3]),
-  funnel_row(opt$sample, "5_qc_ribo_hb", sum(s3), sum(s4), paste(th$rule[4], th$rule[5], sep = "; ")))
+  qc_step("2_qc_counts", n0, sum(s1), th$rule[1]),
+  qc_step("3_qc_genes", sum(s1), sum(s2), th$rule[2]),
+  qc_step("4_qc_mito", sum(s2), sum(s3), th$rule[3]),
+  qc_step("5_qc_ribo_hb", sum(s3), sum(s4), paste(th$rule[4], th$rule[5], sep = "; ")))
 
 qc_tab <- data.frame(cell = colnames(obj), obj@meta.data[, c("sample", "nCount_RNA", "nFeature_RNA", "percent_mito", "percent_ribo",
                                                              "percent_hb", "log10_genes_per_umi", "qc_fail_counts", "qc_fail_genes",
@@ -129,12 +135,14 @@ p2 <- ggplot(obj@meta.data, aes(nCount_RNA, nFeature_RNA, colour = percent_mito)
   labs(title = paste("Counts vs genes:", opt$sample)) + theme_bw(base_size = 10)
 save_plot(p2, paste0(pre, ".qc_scatter.png"), width = 5.5, height = 4.5)
 
-if (as_flag(opt$filter)) {
+if (do_filter) {
+  if (sum(obj$qc_pass) < 2) die("sample ", opt$sample, ": only ", sum(obj$qc_pass), " of ", n0, " cells pass QC; ",
+                                 "check the thresholds in ", pre, ".qc_thresholds.tsv or drop the sample")
   obj <- subset(obj, cells = colnames(obj)[obj$qc_pass])
 } else {
   log_msg("--filter false: cells failing QC are flagged (qc_pass = FALSE) but kept")
 }
 write_tsv(funnel, paste0(pre, ".qc_funnel.tsv"))
 saveRDS(obj, paste0(pre, ".qc.rds"))
-log_msg(sprintf("sample %s: %d -> %d cells pass QC (%s)", opt$sample, n0, sum(s4), if (as_flag(opt$filter)) "filtered" else "flag only"))
+log_msg(sprintf("sample %s: %d -> %d cells pass QC (%s)", opt$sample, n0, sum(s4), if (do_filter) "filtered" else "flag only"))
 write_versions(opt$versions, opt$process_name, c("Seurat", "ggplot2"))

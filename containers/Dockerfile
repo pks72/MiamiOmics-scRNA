@@ -23,9 +23,9 @@ RUN Rscript -e 'install.packages(c("Seurat", "SeuratObject", "harmony", "SoupX",
 RUN Rscript -e 'BiocManager::install(c("SingleR", "celldex", "scDblFinder", "DESeq2", "edgeR", "limma", \
       "speckle", "glmGamPoi", "SingleCellExperiment", "zellkonverter", "BiocParallel"), ask = FALSE, update = FALSE, Ncpus = 4)'
 
-# GitHub-only packages (TODO before release: pin to commit SHAs, e.g. "immunogenomics/presto@<sha>")
-RUN Rscript -e 'remotes::install_github("immunogenomics/presto", upgrade = "never"); \
-      remotes::install_github("chris-mcginnis-ucsf/DoubletFinder", upgrade = "never")'
+# GitHub-only packages, pinned to commit SHAs (presto 1.0.0, master 2026-09-20; DoubletFinder 2.0.6, master 2025-03-21)
+RUN Rscript -e 'remotes::install_github("immunogenomics/presto@b5df6ee6097eb62522f2e557aa93ac21bab2d05f", upgrade = "never"); \
+      remotes::install_github("chris-mcginnis-ucsf/DoubletFinder@1b244d8f0d54b4b1cb4365639931bbb16f01e1cd", upgrade = "never")'
 
 # Fail the build if any required package is missing
 RUN Rscript -e 'pk <- c("Seurat","harmony","SoupX","optparse","yaml","data.table","ggplot2","jsonlite","hdf5r","RANN", \

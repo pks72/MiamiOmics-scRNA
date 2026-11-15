@@ -53,7 +53,11 @@ md <- obj@meta.data
 md$pb_group <- as.character(md[[opt$group_by]])
 key <- paste(md$pb_group, md$sample, sep = "|")
 pb <- aggregate_counts(counts, key)
-pb_info <- data.frame(pseudobulk = colnames(pb), celltype = sub("\\|.*$", "", colnames(pb)), sample = sub("^[^|]*\\|", "", colnames(pb)))
+## celltype / sample per pseudobulk from the metadata itself (not by splitting the key, which breaks
+## when a label contains "|")
+first <- !duplicated(key)
+pb_info <- data.frame(pseudobulk = key[first], celltype = md$pb_group[first], sample = md$sample[first])
+pb_info <- pb_info[match(colnames(pb), pb_info$pseudobulk), , drop = FALSE]
 pb_info$n_cells <- as.integer(table(key)[pb_info$pseudobulk])
 ss_cols <- setdiff(colnames(md), c("orig.ident", "nCount_RNA", "nFeature_RNA", "barcode", "pb_group"))
 sample_meta <- md[!duplicated(md$sample), , drop = FALSE]
@@ -72,6 +76,7 @@ run_test <- function(y, info, covars) {
   info$grp <- factor(info$grp, levels = c("ref", "test"))
   for (cv in covars) {
     num <- suppressWarnings(as.numeric(info[[cv]]))
+    ## all-numeric covariates (e.g. age) are continuous; code batches as text (b1, b2) to get a factor
     info[[cv]] <- if (!anyNA(num)) num else factor(info[[cv]])
   }
   dropped <- character(0)

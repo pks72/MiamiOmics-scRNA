@@ -53,7 +53,8 @@ in addition to the pattern. To use your own lists, pass `--mito_genes` / `--ribo
 
 **QC: flag or filter.** By default, failing cells are removed. `--qc_filter false` and `--doublet_remove false` keep every cell with
 its flags (`qc_pass`, `qc_fail_*`, `doublet_class`), so that you can check after clustering whether the flagged cells form a real
-population before deciding.
+population before deciding. Flagged cells stay in every downstream step (clustering, pseudobulk DE, composition) until you remove
+them, and the cell funnel then reports them as flagged, not removed.
 
 **Batch key.** Set `--batch_key` to the technical batch (library prep run, chip, sequencing lane), **not** to the biological variable you
 want to compare. If condition and batch are confounded (for example one library per condition), no integration method can separate
@@ -89,6 +90,8 @@ treated_vs_control	condition	treated	control	batch,sex
 For each contrast and cell type, counts are summed per sample. Pseudobulks with fewer than `--pb_min_cells` cells are dropped,
 and each group needs at least `--pb_min_reps` samples, otherwise the test is skipped and the reason is written to `de_summary.tsv`.
 A covariate that makes the design rank-deficient (for example batch identical to condition) is dropped and reported.
+Covariates whose values are all numbers (for example `age`) are modelled as continuous; give batches text labels (`b1`, `b2`) so that
+they are modelled as factors.
 With 2–3 replicates per group, few or no significant genes does not show that the groups are the same. Report the number of replicates
 alongside the results.
 
