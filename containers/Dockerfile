@@ -20,8 +20,9 @@ RUN Rscript -e 'install.packages(c("Seurat", "SeuratObject", "harmony", "SoupX",
       "data.table", "ggplot2", "patchwork", "jsonlite", "hdf5r", "RANN", "testthat", "remotes"), Ncpus = 4)'
 
 # Bioconductor packages
+# scrapper: required at run time by SingleR in Bioconductor 3.22 (marker detection).
 RUN Rscript -e 'BiocManager::install(c("SingleR", "celldex", "scDblFinder", "DESeq2", "edgeR", "limma", \
-      "speckle", "glmGamPoi", "SingleCellExperiment", "zellkonverter", "BiocParallel"), ask = FALSE, update = FALSE, Ncpus = 4)'
+      "speckle", "glmGamPoi", "SingleCellExperiment", "zellkonverter", "BiocParallel", "scrapper"), ask = FALSE, update = FALSE, Ncpus = 4)'
 
 # GitHub-only packages, pinned to commit SHAs (presto 1.0.0, master 2026-09-20; DoubletFinder 2.0.6, master 2025-03-21)
 RUN Rscript -e 'remotes::install_github("immunogenomics/presto@b5df6ee6097eb62522f2e557aa93ac21bab2d05f", upgrade = "never"); \
@@ -29,7 +30,7 @@ RUN Rscript -e 'remotes::install_github("immunogenomics/presto@b5df6ee6097eb6252
 
 # Fail the build if any required package is missing
 RUN Rscript -e 'pk <- c("Seurat","harmony","SoupX","optparse","yaml","data.table","ggplot2","jsonlite","hdf5r","RANN", \
-      "SingleR","celldex","scDblFinder","DESeq2","edgeR","speckle","glmGamPoi","zellkonverter","presto","DoubletFinder"); \
+      "SingleR","celldex","scDblFinder","DESeq2","edgeR","speckle","glmGamPoi","zellkonverter","presto","DoubletFinder","scrapper"); \
       miss <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]; if (length(miss)) stop("missing: ", paste(miss, collapse = ", "))'
 
 # Pre-create zellkonverter's Python environment so that .h5ad export works offline on HPC nodes
