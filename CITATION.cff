@@ -11,6 +11,7 @@ authors:
   - family-names: Singh
     given-names: Praveen Kumar
     affiliation: "The Miami Project to Cure Paralysis, University of Miami Miller School of Medicine"
+    orcid: "https://orcid.org/0000-0002-3274-4093"
 version: 0.9.0
 license: MIT
 repository-code: "https://github.com/pks72/MiamiOmics-scRNA"
